@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kernel Academy - 포트폴리오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#111827',
+                            sidebar: '#1e293b',
+                            primary: '#ef4444',
+                            primaryHover: '#dc2626',
+                            bg: '#f8fafc',
+                            text: '#334155',
+                            muted: '#64748b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #f8fafc; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .file-upload-wrapper { position: relative; overflow: hidden; display: inline-block; }
+        .file-upload-wrapper input[type=file] { font-size: 100px; position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-brand-text">
+
+    <aside class="w-64 bg-brand-dark text-gray-300 flex flex-col h-full shrink-0 border-r border-gray-800 hidden md:flex">
+        <div class="h-16 flex items-center px-6 bg-gray-900 border-b border-gray-800">
+            <i class="fa-solid fa-layer-group text-brand-primary text-xl mr-2"></i>
+            <span class="text-white font-bold text-lg tracking-wider">Kernel Academy</span>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li>
+                    <a href="#" class="flex items-center px-6 py-3 text-sm hover:bg-brand-sidebar hover:text-white transition-colors">
+                        <i class="fa-solid fa-table-cells-large w-6 text-center mr-3 text-gray-500"></i>
+                        대시보드
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center px-6 py-3 text-sm hover:bg-brand-sidebar hover:text-white transition-colors">
+                        <i class="fa-solid fa-circle-info w-6 text-center mr-3 text-gray-500"></i>
+                        과정 정보
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center px-6 py-3 text-sm hover:bg-brand-sidebar hover:text-white transition-colors">
+                        <i class="fa-solid fa-medal w-6 text-center mr-3 text-gray-500"></i>
+                        개인 성취도 기준
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center px-6 py-3 text-sm hover:bg-brand-sidebar hover:text-white transition-colors">
+                        <i class="fa-solid fa-book-open w-6 text-center mr-3 text-gray-500"></i>
+                        강의실
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center px-6 py-3 text-sm hover:bg-brand-sidebar hover:text-white transition-colors">
+                        <i class="fa-regular fa-clipboard w-6 text-center mr-3 text-gray-500"></i>
+                        설문조사
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center px-6 py-3 text-sm hover:bg-brand-sidebar hover:text-white transition-colors">
+                        <i class="fa-solid fa-stethoscope w-6 text-center mr-3 text-gray-500"></i>
+                        사전진단
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center px-6 py-3 text-sm hover:bg-brand-sidebar hover:text-white transition-colors">
+                        <i class="fa-solid fa-list-check w-6 text-center mr-3 text-gray-500"></i>
+                        과제/퀴즈
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center px-6 py-3 text-sm hover:bg-brand-sidebar hover:text-white transition-colors">
+                        <i class="fa-regular fa-calendar-check w-6 text-center mr-3 text-gray-500"></i>
+                        출결 관리
+                    </a>
+                </li>
+                <li class="relative">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-brand-primary"></div>
+                    <a href="#" class="flex items-center px-6 py-3 text-sm bg-brand-sidebar text-white font-medium">
+                        <i class="fa-solid fa-chart-simple w-6 text-center mr-3 text-brand-primary"></i>
+                        포트폴리오
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center px-6 py-3 text-sm hover:bg-brand-sidebar hover:text-white transition-colors">
+                        <i class="fa-solid fa-bullhorn w-6 text-center mr-3 text-gray-500"></i>
+                        공지사항
+                    </a>
+                </li>
+            </ul>
+
+            <div class="mt-8 mb-4 px-6 border-t border-gray-800 pt-4">
+                <ul class="space-y-1">
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-2 text-sm hover:bg-brand-sidebar hover:text-white transition-colors rounded">
+                            <i class="fa-solid fa-gear w-6 text-center mr-2 text-gray-500"></i> 설정
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-2 text-sm hover:bg-brand-sidebar hover:text-white transition-colors rounded">
+                            <i class="fa-regular fa-circle-question w-6 text-center mr-2 text-gray-500"></i> 문의하기
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="h-16 flex items-center px-6 bg-gray-900 border-t border-gray-800 mt-auto">
+            <a href="#" class="flex items-center text-sm text-gray-400 hover:text-white transition-colors">
+                <i class="fa-solid fa-arrow-right-from-bracket mr-3"></i> 로그아웃
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0 bg-brand-bg">
+        
+        <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 shrink-0 z-10 shadow-sm">
+            
+            <button class="md:hidden text-gray-500 hover:text-gray-700 focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
